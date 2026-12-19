@@ -8,6 +8,7 @@ export class Carrito {
 
   constructor(item: ItemCarrito[]) {
     this.item = item;
+
   }
 
   agregarProducto(producto: Producto, cantidad: number): void {
@@ -46,4 +47,18 @@ export class Carrito {
   eliminarProducto(productoId: string): void{
     this.item = this.item.filter((item) => item.producto.id !== productoId)
   }
+
+  cambiarEstrategiaDescuento(estrategia: EstrategiaDescuento): void{
+    this.estrategiaDescuento = estrategia
+  }
+  calcularSubtotal(): number {
+  let subtotal = 0;
+
+  for (let i = 0; i < this.item.length; i++) {
+    const element = this.item[i];
+    subtotal += element.calcularSubtotal();
+  }
+
+  return subtotal;
+}
 }
