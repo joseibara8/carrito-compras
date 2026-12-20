@@ -8,15 +8,13 @@ export class Carrito {
 
   constructor(item: ItemCarrito[]) {
     this.item = item;
-
   }
 
   agregarProducto(producto: Producto, cantidad: number): void {
     let itemExistente: ItemCarrito | undefined;
     if (cantidad <= 0) {
-        throw new Error("cantidad incorrecta");
-      }
-      
+      throw new Error("cantidad incorrecta");
+    }
 
     for (const item of this.item) {
       if (item.producto.id === producto.id) {
@@ -25,8 +23,6 @@ export class Carrito {
       }
     }
     if (itemExistente) {
-      
-
       const nuevaCantidad = itemExistente.cantidad + cantidad;
 
       if (nuevaCantidad > producto.stock) {
@@ -35,7 +31,6 @@ export class Carrito {
 
       itemExistente.cambiarCantidad(nuevaCantidad);
     } else {
-      
       if (cantidad > producto.stock) {
         throw new Error("no hay tantas unidades");
       }
@@ -44,21 +39,36 @@ export class Carrito {
     }
   }
 
-  eliminarProducto(productoId: string): void{
-    this.item = this.item.filter((item) => item.producto.id !== productoId)
+  eliminarProducto(productoId: string): void {
+    this.item = this.item.filter((item) => item.producto.id !== productoId);
   }
 
-  cambiarEstrategiaDescuento(estrategia: EstrategiaDescuento): void{
-    this.estrategiaDescuento = estrategia
+  cambiarEstrategiaDescuento(estrategia: EstrategiaDescuento): void {
+    this.estrategiaDescuento = estrategia;
   }
+
+  
   calcularSubtotal(): number {
-  let subtotal = 0;
+    let subtotal = 0;
 
-  for (let i = 0; i < this.item.length; i++) {
-    const element = this.item[i];
-    subtotal += element.calcularSubtotal();
+    for (let i = 0; i < this.item.length; i++) {
+      const element = this.item[i];
+      subtotal += element.calcularSubtotal();
+    }
+
+    return subtotal;
+  }
+  calcularTotal(): number {
+    const subtotal = this.calcularSubtotal();
+    let descuento = this.estrategiaDescuento?.calcularDescuento(subtotal);
+    if (descuento === undefined) {
+      descuento = 0;
+    }
+    const total = subtotal - descuento;
+    return total;
   }
 
-  return subtotal;
-}
+  getItem():readonly ItemCarrito[]{
+    return this.item
+  }
 }
