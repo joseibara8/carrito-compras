@@ -3,56 +3,56 @@ import { EstrategiaDescuento } from "../strategies/estrategia_descuento";
 import { Producto } from "../models/Producto";
 
 export class Carrito {
-  private item: ItemCarrito[];
+  private items: ItemCarrito[];
   private estrategiaDescuento?: EstrategiaDescuento;
 
-  constructor(item: ItemCarrito[]) {
-    this.item = item;
+  constructor(items: ItemCarrito[]) {
+    this.items = items;
   }
 
   agregarProducto(producto: Producto, cantidad: number): void {
-    let itemExistente: ItemCarrito | undefined;
+    let itemsExistente: ItemCarrito | undefined;
     if (cantidad <= 0) {
       throw new Error("cantidad incorrecta");
     }
 
-    for (const item of this.item) {
-      if (item.producto.id === producto.id) {
-        itemExistente = item;
+    for (const items of this.items) {
+      if (items.producto.id === producto.id) {
+        itemsExistente = items;
         break;
       }
     }
-    if (itemExistente) {
-      const nuevaCantidad = itemExistente.cantidad + cantidad;
+    if (itemsExistente) {
+      const nuevaCantidad = itemsExistente.cantidad + cantidad;
 
       if (nuevaCantidad > producto.stock) {
         throw new Error("no hay tantas unidades");
       }
 
-      itemExistente.cambiarCantidad(nuevaCantidad);
+      itemsExistente.cambiarCantidad(nuevaCantidad);
     } else {
       if (cantidad > producto.stock) {
         throw new Error("no hay tantas unidades");
       }
-      const nuevoItem = new ItemCarrito(producto, cantidad);
-      this.item.push(nuevoItem);
+      const nuevoitems = new ItemCarrito(producto, cantidad);
+      this.items.push(nuevoitems);
     }
   }
 
   eliminarProducto(productoId: string): void {
-    this.item = this.item.filter((item) => item.producto.id !== productoId);
+    this.items = this.items.filter((items) => items.producto.id !== productoId);
   }
 
   cambiarEstrategiaDescuento(estrategia: EstrategiaDescuento): void {
     this.estrategiaDescuento = estrategia;
   }
 
-  
+
   calcularSubtotal(): number {
     let subtotal = 0;
 
-    for (let i = 0; i < this.item.length; i++) {
-      const element = this.item[i];
+    for (let i = 0; i < this.items.length; i++) {
+      const element = this.items[i];
       subtotal += element.calcularSubtotal();
     }
 
@@ -68,7 +68,7 @@ export class Carrito {
     return total;
   }
 
-  getItem():readonly ItemCarrito[]{
-    return this.item
+  getitems():readonly ItemCarrito[]{
+    return this.items
   }
 }
