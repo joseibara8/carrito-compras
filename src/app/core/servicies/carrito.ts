@@ -71,4 +71,11 @@ export class Carrito {
   getitems():readonly ItemCarrito[]{
     return this.items
   }
+  getcantidad_de_productos(): number {
+  let resultado: number = 0;
+  for (const item of this.items) {
+    resultado += item.cantidad;
+  }
+  return resultado;
+}
 }
